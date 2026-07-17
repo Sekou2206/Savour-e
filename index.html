@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>savourée — cookies réinventés · Abidjan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bleu: #1B2A9E; --bleu-vif: #2436D6; --bleu-clair: #E8EBFA; --bleu-fume: #EEF0FC;
+  --blanc: #FFFFFF; --blanc-casse: #FAFAFA; --noir: #111111;
+  --gris: #6B6B6B; --gris-clair: #E5E5E5; --caramel: #B97A4B; --caramel-clair: #D9A57C;
+  --font-serif: 'Fraunces', Georgia, serif; --font-sans: 'Inter', sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); background: var(--blanc); color: var(--noir); overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+ul { list-style: none; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* NAVBAR */
+.navbar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid transparent; transition: all 0.3s ease; }
+.navbar.scrolled { border-bottom-color: var(--gris-clair); box-shadow: 0 4px 24px rgba(27,42,158,0.04); }
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-serif); font-size: 24px; font-weight: 600; font-style: italic; color: var(--bleu); }
+.logo-mark { width: 36px; height: 36px; border-radius: 50%; background: var(--bleu); color: var(--blanc); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { font-size: 14px; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--bleu); }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 100px; font-size: 14px; font-weight: 600; transition: all 0.3s var(--ease); white-space: nowrap; }
+.btn-primary { background: var(--bleu); color: var(--blanc); }
+.btn-primary:hover { background: var(--bleu-vif); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(27,42,158,0.28); }
+.btn-outline { border: 1.5px solid var(--bleu); color: var(--bleu); }
+.btn-outline:hover { background: var(--bleu); color: var(--blanc); }
+.btn-white { background: var(--blanc); color: var(--bleu); }
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.18); }
+.nav-toggle { display: none; flex-direction: column; gap: 5px; padding: 8px; cursor: pointer; }
+.nav-toggle span { width: 22px; height: 2px; background: var(--noir); }
+@media (max-width: 880px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+  .nav-cta .btn { padding: 10px 16px; font-size: 12px; }
+}
+
+/* MOBILE MENU */
+.mobile-menu { position: fixed; inset: 0; background: var(--blanc); z-index: 200; display: flex; flex-direction: column; padding: 24px; transform: translateX(100%); transition: transform 0.4s var(--ease); }
+.mobile-menu.open { transform: translateX(0); }
+.mobile-menu-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+.mobile-menu-close { width: 40px; height: 40px; border-radius: 50%; background: var(--bleu-fume); color: var(--bleu); font-size: 20px; }
+.mobile-menu-links { display: flex; flex-direction: column; gap: 8px; }
+.mobile-menu-links a { font-family: var(--font-serif); font-size: 32px; font-weight: 700; padding: 8px 0; }
+.mobile-menu .btn { margin-top: 32px; width: 100%; padding: 16px; }
+
+/* HERO */
+.hero { padding: 64px 0 80px; position: relative; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+.hero-badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 100px; background: var(--bleu-fume); color: var(--bleu); font-size: 11px; font-weight: 600; text-transform: uppercase; margin-bottom: 24px; }
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--caramel); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.6; } }
+.hero-title { font-family: var(--font-serif); font-weight: 900; font-size: clamp(48px, 8vw, 110px); line-height: 0.88; text-transform: uppercase; margin-bottom: 20px; }
+.hero-title span { position: relative; color: var(--bleu); }
+.hero-title span::after { content: ''; position: absolute; left: 0; right: 0; bottom: 12%; height: 14px; background: var(--caramel); border-radius: 4px; transform: rotate(-1.5deg); z-index: -1; }
+.hero-tagline { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-style: italic; color: var(--caramel); font-size: 18px; margin-bottom: 20px; }
+.hero-tagline .arrow { width: 30px; height: 30px; border-radius: 50%; background: var(--bleu-fume); color: var(--bleu); display: inline-flex; align-items: center; justify-content: center; }
+.hero-paragraph { font-size: 16px; color: #444; max-width: 460px; margin-bottom: 32px; }
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-mosaic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.mosaic-item { position: relative; border-radius: 20px; overflow: hidden; background: var(--bleu-fume); box-shadow: 0 4px 16px rgba(27,42,158,0.06); }
+.mosaic-item img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 0.5s; }
+.mosaic-item:hover img { transform: scale(1.05); }
+.mosaic-tag { position: absolute; bottom: 8px; left: 8px; background: rgba(255,255,255,0.92); padding: 4px 8px; border-radius: 100px; font-size: 9px; font-weight: 600; color: var(--bleu); text-transform: uppercase; }
+.hero-mosaic > :nth-child(2) { margin-top: 28px; }
+.hero-mosaic > :nth-child(3) { margin-top: 56px; }
+.hero-mosaic > :nth-child(5) { margin-top: 12px; }
+.hero-mosaic > :nth-child(6) { margin-top: 40px; }
+@media (max-width: 920px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-mosaic > :nth-child(n) { margin-top: 0; }
+}
+@media (max-width: 560px) {
+  .hero-mosaic { grid-template-columns: repeat(2, 1fr); }
+  .hero-mosaic .mosaic-item:nth-child(6) { display: none; }
+}
+
+/* REASSURANCE */
+.reassurance { background: var(--blanc-casse); padding: 24px 0; border-top: 1px solid var(--gris-clair); border-bottom: 1px solid var(--gris-clair); }
+.reassurance-inner { display: flex; justify-content: space-around; gap: 24px; flex-wrap: wrap; }
+.reassurance-item { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; }
+.icon-circle { width: 42px; height: 42px; border-radius: 50%; background: var(--blanc); display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.reassurance-item:nth-child(3) .icon-circle { background: var(--bleu); }
+
+/* SECTIONS */
+.section { padding: 96px 0; }
+.section-head { text-align: center; max-width: 680px; margin: 0 auto 56px; }
+.eyebrow { display: inline-block; font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--bleu); margin-bottom: 16px; }
+.eyebrow.caramel { color: var(--caramel); }
+.section-title { font-family: var(--font-serif); font-weight: 800; font-size: clamp(32px, 4.5vw, 52px); line-height: 1.05; margin-bottom: 16px; }
+.section-title em { font-style: italic; color: var(--bleu); }
+.section-sub { font-size: 16px; color: var(--gris); }
+
+/* BENTO */
+.bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(200px, auto); gap: 16px; }
+.bento-card { background: var(--bleu-fume); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: transform 0.3s, background 0.3s; }
+.bento-card:hover { transform: translateY(-4px); background: var(--bleu-clair); }
+.bento-card.tall { grid-row: span 2; }
+.bento-card.wide { grid-column: span 2; }
+.bento-card.accent { background: var(--bleu); color: var(--blanc); }
+.bento-card.accent:hover { background: var(--bleu-vif); }
+.bento-card.caramel { background: var(--caramel); color: var(--blanc); }
+.bento-card.caramel:hover { background: #a8693c; }
+.bento-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--blanc); display: flex; align-items: center; justify-content: center; font-size: 22px; border: 1px solid var(--gris-clair); }
+.bento-card.accent .bento-icon, .bento-card.caramel .bento-icon { background: rgba(255,255,255,0.15); border: none; }
+.bento-card h3 { font-family: var(--font-serif); font-size: 22px; font-weight: 700; }
+.bento-card.tall h3 { font-size: 26px; }
+.bento-card p { font-size: 14px; opacity: 0.85; }
+.bento-tag { margin-top: auto; font-size: 11px; font-weight: 600; text-transform: uppercase; opacity: 0.7; }
+@media (max-width: 880px) {
+  .bento-grid { grid-template-columns: repeat(2, 1fr); }
+  .bento-card.tall { grid-row: span 1; }
+  .bento-card.wide { grid-column: span 2; }
+}
+@media (max-width: 560px) {
+  .bento-grid { grid-template-columns: 1fr; }
+  .bento-card.wide { grid-column: span 1; }
+}
+
+/* CATALOGUE */
+.catalogue-block { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 96px; }
+.catalogue-block:last-child { margin-bottom: 0; }
+.catalogue-block.reverse .catalogue-images { order: 2; }
+.catalogue-images { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.ci-large { grid-column: span 2; border-radius: 20px; overflow: hidden; aspect-ratio: 16/10; position: relative; }
+.ci-small { border-radius: 16px; overflow: hidden; aspect-ratio: 1; position: relative; }
+.catalogue-images img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.catalogue-images > *:hover img { transform: scale(1.04); }
+.ci-label { position: absolute; bottom: 10px; left: 10px; background: rgba(255,255,255,0.92); padding: 5px 10px; border-radius: 100px; font-size: 11px; font-weight: 600; color: var(--bleu); }
+.catalogue-text h2 { font-family: var(--font-serif); font-weight: 800; font-size: clamp(32px, 4vw, 48px); margin-bottom: 16px; line-height: 1.05; }
+.catalogue-text h2 em { font-style: italic; color: var(--bleu); }
+.catalogue-text p { font-size: 15px; color: #444; margin-bottom: 24px; line-height: 1.65; }
+.catalogue-flavors { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.flavor-tag { padding: 7px 14px; background: var(--blanc); border: 1px solid var(--gris-clair); border-radius: 100px; font-size: 13px; transition: all 0.2s; }
+.flavor-tag:hover { background: var(--bleu); color: var(--blanc); border-color: var(--bleu); }
+@media (max-width: 880px) {
+  .catalogue-block, .catalogue-block.reverse { grid-template-columns: 1fr; gap: 32px; margin-bottom: 64px; }
+  .catalogue-block.reverse .catalogue-images { order: 0; }
+}
+
+/* HOW TO */
+.howto-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.howto-step { position: relative; text-align: center; padding: 0 12px; }
+.step-num { position: absolute; top: -20px; right: 20px; font-family: var(--font-serif); font-style: italic; font-size: 64px; font-weight: 900; color: var(--bleu-fume); z-index: -1; }
+.step-icon { width: 64px; height: 64px; border-radius: 20px; background: var(--bleu); color: var(--blanc); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px; box-shadow: 0 8px 24px rgba(27,42,158,0.2); }
+.howto-step:nth-child(2) .step-icon { background: var(--caramel); }
+.howto-step h3 { font-family: var(--font-serif); font-size: 22px; margin-bottom: 10px; }
+.howto-step p { font-size: 14px; color: var(--gris); max-width: 260px; margin: 0 auto; }
+@media (max-width: 880px) { .howto-steps { grid-template-columns: 1fr; gap: 40px; } }
+
+/* REVIEWS */
+.reviews { background: var(--bleu); color: var(--blanc); position: relative; overflow: hidden; }
+.reviews .section-title { color: var(--blanc); }
+.reviews .section-sub { color: rgba(255,255,255,0.75); }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.review-card { background: var(--blanc); color: var(--noir); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; transition: transform 0.3s; }
+.review-card:hover { transform: translateY(-6px); }
+.review-stars { color: var(--caramel); font-size: 16px; }
+.review-text { font-size: 15px; line-height: 1.6; flex: 1; }
+.review-author { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--gris-clair); }
+.review-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--bleu); color: var(--blanc); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.review-avatar.caramel { background: var(--caramel); }
+.review-name { font-size: 14px; font-weight: 600; display: block; }
+.review-meta { font-size: 12px; color: var(--gris); }
+@media (max-width: 880px) { .reviews-grid { grid-template-columns: 1fr; } }
+
+/* GIFT */
+.gift-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
+.gift-visual { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 4/5; box-shadow: 0 16px 48px rgba(27,42,158,0.12); }
+.gift-visual img { width: 100%; height: 100%; object-fit: cover; }
+.gift-tag { position: absolute; bottom: 20px; left: 20px; right: 20px; background: rgba(255,255,255,0.96); border-radius: 16px; padding: 16px 20px; display: flex; align-items: center; gap: 12px; }
+.gift-tag .tag-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--bleu); color: var(--blanc); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.gift-tag .tag-text { font-family: var(--font-serif); font-style: italic; font-weight: 600; color: var(--bleu); }
+.gift-text h2 { font-family: var(--font-serif); font-weight: 800; font-size: clamp(32px, 4vw, 48px); margin-bottom: 16px; line-height: 1.05; }
+.gift-text h2 em { font-style: italic; color: var(--bleu); }
+.gift-text p { font-size: 15px; color: #444; margin-bottom: 24px; line-height: 1.65; }
+.gift-list { margin-bottom: 28px; }
+.gift-list li { display: flex; gap: 12px; padding: 10px 0; font-size: 15px; border-bottom: 1px solid var(--gris-clair); }
+.gift-list li:last-child { border: none; }
+.gift-list li::before { content: '✦'; color: var(--caramel); }
+@media (max-width: 880px) { .gift-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+/* FAQ */
+.faq-item { background: var(--blanc); border-radius: 16px; margin-bottom: 12px; overflow: hidden; transition: box-shadow 0.3s; }
+.faq-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
+.faq-item.open { box-shadow: 0 8px 24px rgba(27,42,158,0.08); }
+.faq-q { width: 100%; text-align: left; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: var(--font-serif); font-weight: 600; font-size: 18px; }
+.faq-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--bleu-fume); color: var(--bleu); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; transition: all 0.3s; }
+.faq-item.open .faq-icon { background: var(--bleu); color: var(--blanc); transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.faq-a-inner { padding: 0 24px 24px; font-size: 14px; color: #444; line-height: 1.6; }
+
+/* FINAL CTA */
+.final-cta { background: var(--bleu); color: var(--blanc); text-align: center; position: relative; overflow: hidden; }
+.final-cta h2 { font-family: var(--font-serif); font-weight: 900; font-size: clamp(40px, 6vw, 80px); text-transform: uppercase; line-height: 0.95; margin-bottom: 20px; }
+.final-cta h2 em { font-style: italic; color: var(--caramel-clair); }
+.final-cta p { font-size: 17px; color: rgba(255,255,255,0.85); margin-bottom: 36px; }
+
+/* FOOTER */
+.footer { background: var(--noir); color: var(--blanc); padding: 72px 0 32px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+.footer-brand p { font-size: 14px; color: rgba(255,255,255,0.6); margin: 16px 0 24px; max-width: 300px; }
+.footer-socials { display: flex; gap: 10px; }
+.footer-socials a { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
+.footer-socials a:hover { background: var(--bleu-vif); }
+.footer-col h4 { font-size: 12px; font-weight: 600; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 18px; }
+.footer-col li { margin-bottom: 12px; }
+.footer-col a { font-size: 14px; color: rgba(255,255,255,0.75); }
+.footer-col a:hover { color: var(--blanc); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,0.5); }
+@media (max-width: 880px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; gap: 12px; text-align: center; } }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal.d1 { transition-delay: 0.1s; } .reveal.d2 { transition-delay: 0.2s; } .reveal.d3 { transition-delay: 0.3s; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo"><span class="logo-mark">s</span> savourée</a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#cookies">Cookies</a></li>
+      <li><a href="#cakes">Cakes</a></li>
+      <li><a href="#avis">Avis</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="https://wa.me/2250700003535" class="btn btn-primary" target="_blank">Commander →</a>
+    </div>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-head">
+    <a href="#" class="logo"><span class="logo-mark">s</span> savourée</a>
+    <button class="mobile-menu-close" id="menuClose">✕</button>
+  </div>
+  <ul class="mobile-menu-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#cookies">Cookies</a></li>
+    <li><a href="#cakes">Cakes</a></li>
+    <li><a href="#deguê">Dêguê</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="#coffrets">Coffrets</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="https://wa.me/2250700003535" class="btn btn-primary" target="_blank">Commander sur WhatsApp</a>
+</div>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-badge reveal"><span class="dot"></span> Abidjan · Retrait · Livraison · Glovo</div>
+        <h1 class="hero-title reveal d1">COOKIES<br><span>RÉINVENTÉS</span></h1>
+        <div class="hero-tagline reveal d2"><span class="arrow">↓</span> Made to Savor</div>
+        <p class="hero-paragraph reveal d2">Des cookies gourmets, cakes et dêguê gourmand, faits pour être savourés — à Abidjan, en retrait en boutique ou livrés chez vous.</p>
+        <div class="hero-ctas reveal d3">
+          <a href="https://wa.me/2250700003535" class="btn btn-primary" target="_blank">Commander →</a>
+          <a href="#menu" class="btn btn-outline">Voir le menu</a>
+        </div>
+      </div>
+      <div class="hero-right reveal d2">
+        <div class="hero-mosaic">
+          <div class="mosaic-item"><img src="IMG1.png" alt="Cookie fourré chocolat"><span class="mosaic-tag">Fondant</span></div>
+          <div class="mosaic-item"><img src="IMG2.png" alt="Cookie pistache"><span class="mosaic-tag">Pistache</span></div>
+          <div class="mosaic-item"><img src="IMG3.png" alt="Cookie citron vert"><span class="mosaic-tag">Citron vert</span></div>
+          <div class="mosaic-item"><img src="IMG4.png" alt="Cookie red velvet"><span class="mosaic-tag">Red velvet</span></div>
+          <div class="mosaic-item"><img src="IMG5.png" alt="Cake noix"><span class="mosaic-tag">Cake noix</span></div>
+          <div class="mosaic-item"><img src="IMG6.png" alt="Coffret cadeau"><span class="mosaic-tag">Coffret</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reassurance">
+  <div class="container">
+    <div class="reassurance-inner">
+      <div class="reassurance-item"><span class="icon-circle">🍪</span> Gourmet Cookies</div>
+      <div class="reassurance-item"><span class="icon-circle">🎂</span> Cakes maison</div>
+      <div class="reassurance-item"><span class="icon-circle">🥣</span> Dêguê Gourmand</div>
+      <div class="reassurance-item"><span class="icon-circle">🛵</span> Livraison Glovo</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Pourquoi savourée</span>
+      <h2 class="section-title">Le goût <em>réinventé</em>,<br>la gourmandise elevée.</h2>
+      <p class="section-sub">Chaque cookie, cake et dêguê est pensé pour offrir une expérience — pas juste une douceur.</p>
+    </div>
+    <div class="bento-grid">
+      <div class="bento-card tall accent reveal">
+        <div class="bento-icon">🍪</div>
+        <h3>Recettes gourmandes, fourrées et généreuses.</h3>
+        <p>Des cookies au cœur fondant, des cakes moelleux à la crème, des dêguê crémeux — chaque recette est travaillée pour la texture, le goût et le plaisir visuel.</p>
+        <span class="bento-tag">Maison · Abidjan</span>
+      </div>
+      <div class="bento-card reveal d1">
+        <div class="bento-icon">💬</div>
+        <h3>Commande simple via WhatsApp</h3>
+        <p>Un message suffit. On confirme, on prépare, vous savourez.</p>
+        <span class="bento-tag">Direct & rapide</span>
+      </div>
+      <div class="bento-card caramel reveal d2">
+        <div class="bento-icon">🛵</div>
+        <h3>Livraison rapide à Abidjan</h3>
+        <p>Retrait en boutique ou livraison à domicile — y compris via Glovo.</p>
+        <span class="bento-tag">Retrait · Glovo</span>
+      </div>
+      <div class="bento-card reveal">
+        <div class="bento-icon">🎁</div>
+        <h3>Coffrets cadeaux prêts à offrir</h3>
+        <p>Boîtes élégantes, carte « merci » incluse. Pour les occasions qui comptent.</p>
+        <span class="bento-tag">Événements · Entreprises</span>
+      </div>
+      <div class="bento-card wide reveal d1">
+        <div class="bento-icon">✨</div>
+        <h3>Fait maison, ingrédients de qualité.</h3>
+        <p>Sucres, chocolats, fruits, crèmes — sélectionnés avec exigence, travaillés sans raccourcis. Pas d'artificiel, juste du goût.</p>
+        <span class="bento-tag">Qualité · Sans compromis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--blanc-casse);" id="menu">
+  <div class="container">
+    <div class="catalogue-block" id="cookies">
+      <div class="catalogue-images reveal">
+        <div class="ci-large"><img src="IMG1.png" alt="Assortiment cookies"><span class="ci-label">Notre signature</span></div>
+        <div class="ci-small"><img src="IMG4.png" alt="Cookie red velvet"></div>
+        <div class="ci-small"><img src="IMG2.png" alt="Cookie pistache"></div>
+      </div>
+      <div class="catalogue-text reveal d1">
+        <span class="eyebrow">Cookies Gourmets</span>
+        <h2>Cookies <em>fourrés</em>, décorés, faits pour durer en mémoire.</h2>
+        <p>Chaque cookie est une pièce : pâte sablée fondante, cœur coulant, décor soigné. Du chocolat intense au red velvet, il y a un savourée pour chaque envie.</p>
+        <div class="catalogue-flavors">
+          <span class="flavor-tag">Chocolat intense</span><span class="flavor-tag">Red velvet</span>
+          <span class="flavor-tag">Pistache</span><span class="flavor-tag">Citron vert</span>
+          <span class="flavor-tag">Caramel</span><span class="flavor-tag">Chocolat blanc</span>
+        </div>
+        <a href="https://wa.me/2250700003535" class="btn btn-primary" target="_blank">Commander →</a>
+      </div>
+    </div>
+
+    <div class="catalogue-block reverse" id="cakes">
+      <div class="catalogue-images reveal">
+        <div class="ci-large"><img src="IMG5.png" alt="Cake noix nappé"><span class="ci-label">Cake noix & crème</span></div>
+        <div class="ci-small"><img src="IMG7.png" alt="Part de cake"></div>
+        <div class="ci-small"><img src="IMG8.png" alt="Cake caramel"></div>
+      </div>
+      <div class="catalogue-text reveal d1">
+        <span class="eyebrow">Cakes & Pâtisseries</span>
+        <h2>Des cakes <em>moelleux</em>, nappés, à partager.</h2>
+        <p>Le cake noix nappé crème est devenu une référence. Texture dense, noix torréfiées, nappage généreux — un gâteau qui ne reste jamais longtemps sur la table.</p>
+        <div class="catalogue-flavors">
+          <span class="flavor-tag">Cake noix & crème</span><span class="flavor-tag">Cake caramel</span>
+          <span class="flavor-tag">Cake chocolat</span><span class="flavor-tag">Cheesecake</span>
+        </div>
+        <a href="https://wa.me/2250700003535" class="btn btn-primary" target="_blank">Commander →</a>
+      </div>
+    </div>
+
+    <div class="catalogue-block" id="deguê">
+      <div class="catalogue-images reveal">
+        <div class="ci-large"><img src="IMG3.png" alt="Dêguê gourmand"><span class="ci-label">Dêguê signature</span></div>
+        <div class="ci-small"><img src="IMG8.png" alt="Dêguê chocolat"></div>
+        <div class="ci-small"><img src="IMG7.png" alt="Dêguê coco"></div>
+      </div>
+      <div class="catalogue-text reveal d1">
+        <span class="eyebrow">Dêguê Gourmand</span>
+        <h2>Le dêguê <em>réinventé</em>, crémeux à souhait.</h2>
+        <p>Une recette signature qui revisite le grand classique ivoirien : semoule fondante, crème onctueuse, touches de chocolat ou de coco. Servi en pot individuel.</p>
+        <div class="catalogue-flavors">
+          <span class="flavor-tag">Dêguê classique</span><span class="flavor-tag">Dêguê chocolat</span>
+          <span class="flavor-tag">Dêguê coco</span><span class="flavor-tag">Dêguê caramel</span>
+        </div>
+        <a href="https://wa.me/2250700003535" class="btn btn-primary" target="_blank">Commander →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Comment commander</span>
+      <h2 class="section-title">Trois étapes,<br>une <em>gourmandise</em>.</h2>
+    </div>
+    <div class="howto-steps">
+      <div class="howto-step reveal">
+        <span class="step-num">01</span><div class="step-icon">📋</div>
+        <h3>Choisissez vos produits</h3>
+        <p>Parcourez le menu cookies, cakes et dêguê. Notez vos envies.</p>
+      </div>
+      <div class="howto-step reveal d1">
+        <span class="step-num">02</span><div class="step-icon">💬</div>
+        <h3>Commandez via WhatsApp ou Glovo</h3>
+        <p>Un message sur WhatsApp suffit, ou commandez sur Glovo.</p>
+      </div>
+      <div class="howto-step reveal d2">
+        <span class="step-num">03</span><div class="step-icon">🛵</div>
+        <h3>Récupérez ou faites-vous livrer</h3>
+        <p>Retrait en boutique à Abidjan ou livraison à domicile.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews" id="avis">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" style="color: var(--caramel-clair)">Avis clients</span>
+      <h2 class="section-title">Ils ont <em style="color: var(--caramel-clair)">savoré</em>.<br>Ils en parlent.</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Les cookies sont juste incroyables. Le fourré chocolat est devenu mon péché mignon. Service rapide via WhatsApp, livraison nickel à Cocody.</p>
+        <div class="review-author"><div class="review-avatar">A</div><div><span class="review-name">Aïcha K.</span><span class="review-meta">Cocody · WhatsApp</span></div></div>
+      </div>
+      <div class="review-card reveal d1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">J'ai commandé un coffret pour l'anniversaire d'une collègue. La boîte, la carte « merci », les cookies décorés — tout était parfait.</p>
+        <div class="review-author"><div class="review-avatar caramel">M</div><div><span class="review-name">Marc T.</span><span class="review-meta">Plateau · Coffret entreprise</span></div></div>
+      </div>
+      <div class="review-card reveal d2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Le dêguê gourmand est une tuerie. Crémeux, pas trop sucré, avec juste ce qu'il faut de chocolat. Je recommande les yeux fermés.</p>
+        <div class="review-author"><div class="review-avatar">L</div><div><span class="review-name">Linda B.</span><span class="review-meta">Yopougon · Glovo</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="coffrets">
+  <div class="container">
+    <div class="gift-grid">
+      <div class="gift-visual reveal">
+        <img src="IMG6.png" alt="Coffret cadeau Savourée">
+        <div class="gift-tag"><span class="tag-icon">✦</span><span class="tag-text">« merci » — carte incluse</span></div>
+      </div>
+      <div class="gift-text reveal d1">
+        <span class="eyebrow caramel">Coffrets Cadeaux</span>
+        <h2>Offrir du <em>goût</em>,<br>pas juste un objet.</h2>
+        <p>Nos coffrets sont pensés pour marquer les moments qui comptent : anniversaires, remerciements, événements d'entreprise. Chaque boîte est composée avec soin, accompagnée d'une carte « merci » manuscrite.</p>
+        <ul class="gift-list">
+          <li><span><strong>Coffrets entreprises</strong> — offre client, équipe, partenaires.</span></li>
+          <li><span><strong>Anniversaires & occasions</strong> — assortiment personnalisable.</span></li>
+          <li><span><strong>Édition limitée</strong> — disponibilité saisonnière.</span></li>
+        </ul>
+        <a href="https://wa.me/2250700003535" class="btn btn-primary" target="_blank">Demander un coffret →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--blanc-casse);" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="section-title">Les questions<br>qui <em>reviennent</em>.</h2>
+    </div>
+    <div style="max-width: 760px; margin: 0 auto;">
+      <div class="faq-item reveal">
+        <button class="faq-q"><span>Quels sont les délais de livraison à Abidjan ?</span><span class="faq-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">La livraison à Abidjan est généralement assurée sous 24 à 48h selon votre zone. Le délai exact vous est confirmé au moment de la commande sur WhatsApp. Pour les coffrets entreprises, prévoyez 48 à 72h.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q"><span>Peut-on commander via Glovo ?</span><span class="faq-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Oui. Savourée est disponible sur Glovo à Abidjan — recherchez « savourée » dans l'application. Pour les assortiments sur mesure ou les coffrets, privilégiez WhatsApp.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q"><span>Proposez-vous des coffrets pour événements ou entreprises ?</span><span class="faq-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Absolument. Nous composons des coffrets personnalisés pour anniversaires, séminaires, remerciements clients. Écrivez-nous sur WhatsApp pour préciser le nombre, l'occasion et le budget — on revient vers vous sous 24h.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q"><span>Comment passer commande (WhatsApp, horaires) ?</span><span class="faq-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Cliquez sur n'importe quel bouton « Commander » pour ouvrir WhatsApp. Indiquez les produits, la quantité, et votre adresse. Nous sommes joignables tous les jours de 9h à 20h. Réponse sous 30 min.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section final-cta" id="contact">
+  <div class="container">
+    <span class="eyebrow reveal" style="color: var(--caramel-clair)">savourée · Abidjan</span>
+    <h2 class="reveal d1">Une envie<br>de <em>sucré</em> ?</h2>
+    <p class="reveal d2">Commandez en deux messages. On s'occupe du reste — fraîcheur, livraison, petite touche qui fait la différence.</p>
+    <a href="https://wa.me/2250700003535" class="btn btn-white reveal d3" target="_blank">Commander maintenant sur WhatsApp →</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" style="color: var(--blanc)"><span class="logo-mark">s</span> savourée</a>
+        <p>Cookies gourmets, cakes et dêguê faits maison à Abidjan. Made to savor — pour les moments qui méritent mieux qu'un dessert ordinaire.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.1.4.3 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.1-1 .3-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.1-.4-.3-1-.4-2.2-.1-1.2-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.1 1-.3 2.2-.4 1.2-.1 1.6-.1 4.8-.1M12 7a5 5 0 100 10 5 5 0 000-10m0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4m5.3-9.2a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7C18.3 21.1 22 17 22 12z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#cookies">Cookies Gourmets</a></li>
+          <li><a href="#cakes">Cakes & Pâtisseries</a></li>
+          <li><a href="#deguê">Dêguê Gourmand</a></li>
+          <li><a href="#coffrets">Coffrets Cadeaux</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Infos</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#avis">Avis Clients</a></li>
+          <li><a href="https://wa.me/2250700003535" target="_blank">WhatsApp</a></li>
+          <li><a href="#">Glovo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>Abidjan, Côte d'Ivoire</li>
+          <li>09h – 20h</li>
+          <li><a href="https://wa.me/2250700003535" target="_blank">+225 07 00 00 35 35</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© savourée. Tous droits réservés.</span>
+      <div><a href="#">Mentions légales</a> · <a href="#">CGV</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  // Mobile Menu
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuClose = document.getElementById('menuClose');
+  navToggle.addEventListener('click', () => mobileMenu.classList.add('open'));
+  menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  document.querySelectorAll('.mobile-menu-links a').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // FAQ Accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Scroll Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+
+</body>
+</html>
